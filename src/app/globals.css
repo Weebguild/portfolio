@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf7ec;
+  --paper-warm: #f3efe0;
+  --ink: #111820;
+  --ink-soft: #1f2933;
+  --ink-muted: #3e4752;
+  /* Monojit's signature palette: deep pine-teal + sunlit amber */
+  --pine: #1b5e4b;
+  --pine-bright: #2a7f66;
+  --amber: #e69f28;
+  --meadow-edge: #679f22;
+  --sunset-top: #9898ff;
+}
+
+@theme inline {
+  --font-pixel: var(--font-pixel), "Pixelify Sans", monospace;
+  --font-sans: var(--font-sans), "DM Sans", sans-serif;
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-pine: var(--pine);
+  --color-amber: var(--amber);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "DM Sans", sans-serif;
+}
+
+/* Razor-sharp nearest-neighbor pixel rendering */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/*
+ * Crisp, zero-distortion pixel borders matching the inspo's weight & prominence.
+ * Pure box-shadow notches + bold #111820 outlines — zero stretched SVGs!
+ */
+
+/* Crisp 1-step notched pixel box (speech bubbles, badges, icon buttons, tool tags) */
+.pixel-box {
+  border: none;
+  border-radius: 0;
+  box-shadow:
+    0 -2.5px 0 0 var(--ink),
+    0 2.5px 0 0 var(--ink),
+    -2.5px 0 0 0 var(--ink),
+    2.5px 0 0 0 var(--ink),
+    0 4px 0 0 rgba(17, 24, 32, 0.16);
+}
+
+/* Prominent notched pixel card/panel (navbar, OS windows, about panel, contact card) */
+.pixel-panel {
+  border: none;
+  border-radius: 0;
+  box-shadow:
+    0 -3px 0 0 var(--ink),
+    0 3px 0 0 var(--ink),
+    -3px 0 0 0 var(--ink),
+    3px 0 0 0 var(--ink),
+    0 6px 0 0 rgba(17, 24, 32, 0.2);
+}
+
+.pixel-panel-dark {
+  border: none;
+  border-radius: 0;
+  box-shadow:
+    0 -3px 0 0 var(--ink),
+    0 3px 0 0 var(--ink),
+    -3px 0 0 0 var(--ink),
+    3px 0 0 0 var(--ink),
+    0 6px 0 0 rgba(17, 24, 32, 0.26);
+}
+
+/* Clean rounded prominent button (crisp dark outline, tactile press feel) */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-pixel), "Pixelify Sans", monospace;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-transform: lowercase;
+  cursor: pointer;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 0 rgba(17, 24, 32, 0.26);
+  transition: transform 110ms ease, box-shadow 110ms ease, filter 110ms ease;
+}
+
+.pixel-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 5px 0 0 rgba(17, 24, 32, 0.24);
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+  filter: brightness(0.96);
+  box-shadow: 0 1px 0 0 rgba(17, 24, 32, 0.28);
+}
+
+/* Clean bright warm cream paper matching the inspo */
+.paper-bg {
+  background-color: var(--paper);
+}
+
+/* Floating sunlit pollen in day hero */
+@keyframes float-pollen {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(16px, -22px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-6px, -44px);
+    opacity: 0;
+  }
+}
+
+.animate-pollen {
+  animation: float-pollen var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Warm glowing fireflies in sunset footer */
+@keyframes firefly {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.2;
+  }
+  40% {
+    transform: translate(12px, -18px) scale(1.2);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(-10px, -28px) scale(1);
+    opacity: 0.7;
+  }
+}
+
+.animate-firefly {
+  animation: firefly var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Subtle window flicker at sunset */
+@keyframes window-glow {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+.animate-window-glow {
+  animation: window-glow 3.4s ease-in-out infinite;
+}
+
+/* Pixel birds flying smoothly across the alpine sky */
+@keyframes bird-fly-right {
+  0% { transform: translateX(-10vw) translateY(0); }
+  25% { transform: translateX(22vw) translateY(-10px); }
+  50% { transform: translateX(52vw) translateY(4px); }
+  75% { transform: translateX(82vw) translateY(-8px); }
+  100% { transform: translateX(112vw) translateY(0); }
+}
+
+@keyframes bird-fly-left {
+  0% { transform: translateX(112vw) translateY(0); }
+  30% { transform: translateX(74vw) translateY(-8px); }
+  65% { transform: translateX(35vw) translateY(6px); }
+  100% { transform: translateX(-10vw) translateY(-4px); }
+}
+
+@keyframes bird-wing-flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(-0.65); }
+}
+
+.animate-bird-right {
+  animation: bird-fly-right var(--bird-dur, 18s) linear var(--bird-delay, 0s) infinite;
+}
+
+.animate-bird-left {
+  animation: bird-fly-left var(--bird-dur, 22s) linear var(--bird-delay, 0s) infinite;
+}
+
+.animate-wing {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bird-wing-flap 0.55s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pollen,
+  .animate-firefly,
+  .animate-window-glow,
+  .animate-bird-right,
+  .animate-bird-left,
+  .animate-wing {
+    animation: none;
+  }
+}
