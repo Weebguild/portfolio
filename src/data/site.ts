@@ -35,7 +35,7 @@ export const SITE = {
   subtitle: "developer building web apps, clean interfaces, and side projects.",
   location: "india",
   year: "2026",
-  email: "hello@monojitlahiri.dev", // Swap with your real email later
+  email: "monojitlahiri86@gmail.com",
   socials: {
     github: {
       label: "github",
@@ -47,7 +47,7 @@ export const SITE = {
     },
     email: {
       label: "email",
-      href: "mailto:hello@monojitlahiri.dev", // Swap with your real email later
+      href: "mailto:monojitlahiri86@gmail.com",
     },
   },
   navLinks: [
